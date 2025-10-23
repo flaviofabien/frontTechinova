@@ -4,12 +4,14 @@ import ContentsConsultation1All from '../../../../components/Ui/Contents/Consula
 import ContentsMultipleData from '../../../../components/Ui/Contents/ContentsMultipleData'
 import ContentsExamen from '../../../../components/Ui/Contents/Examen/ContentsExamen'
 import { ShowBiologie } from '../../../../components/Ui/Contents/Examen/showType'
+import { useContextUser } from '../../../../stateGlobal/ContextGlobal'
 
 type Props = {
     data : any
 }
 
 export default function FormFinal({data }: Props) {
+    const {user} = useContextUser()
     const signeGeneraux = ShowBiologie([data.signeGeneraux]);
     const antecedentsPersonels = ShowBiologie([data.antecedentsPersonels]);
     const antecedentsFamiliaux = ShowBiologie([data.antecedentsFamiliaux]);
@@ -19,6 +21,9 @@ export default function FormFinal({data }: Props) {
         <div id="pdf-content" className="w-[1500px]">
          <div className="mt-8">
              <div className="w-full">
+                <h1>
+                    Mr : {user?.user.nom}  {user?.user.prenom}
+                </h1>
                 <div className=' p-4 border-2 '>
                     <ContentPatient1 nom={data.nom} prenom={data.prenom}  age={data.dateNaissance}  />
                     <ContentPatient2 patient={data.patient} email={data.email} adresse={data.adresse} genre={data.genre} profession={data.profession} telephone={data.telephone} />               

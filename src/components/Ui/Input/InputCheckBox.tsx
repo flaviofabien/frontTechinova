@@ -9,18 +9,17 @@ type Props = {
     none ?: string
 }
 export default function InputCheckBox({ label,register,error,data,none}: Props) {
-    const [showInput, setShowInput] = useState(false);
-    const [autherData,setAutherData] = useState("")
+    // const [showInput, setShowInput] = useState(false);
+    // const [autherData,setAutherData] = useState("")
 
-    const HandleClick = (auter : string) => {
-        data[data.length] = auter
-        setShowInput(false)
-    }
+    // const HandleClick = (auter : string) => {
+    //     data[data.length] = auter
+    //     setShowInput(false)
+    // }
 
    
   return (
-    <div className='w-full  flex flex-col'>
-            <label className=' p-1'> {label} : </label>
+    <div className='w-full flex'>
             <div className={`${error ? "":"mb-4" } `}>
                     {
                         data?.map((option) => (
@@ -32,7 +31,8 @@ export default function InputCheckBox({ label,register,error,data,none}: Props) 
                             </>
                         ) ) 
                     } 
-                    <button onClick={() => setShowInput(!showInput)} type='button' className={`${none}  bg-yellow-400 px-4 rounded-md hover:bg-yellow-300 group`}>... autre (a saisir )</button>
+                    {/* <button onClick={() => setShowInput(!showInput)} type='button' className={`${none}  bg-yellow-400 px-4 rounded-md hover:bg-yellow-300 group`}>... autre (a saisir )</button> */}
+{/* 
                     {showInput && ( <div> <input value={autherData} onChange={(e) =>
                         {
                             setAutherData(e.target.value)
@@ -40,8 +40,9 @@ export default function InputCheckBox({ label,register,error,data,none}: Props) 
 
 
                         
-                         <button type='button' onClick={() => HandleClick(autherData)  } className={`px-4 bg-yellow-400 hover:bg-yellow-300 ml-2 rounded-md py-1 `}>ok</button> </div>
-                    )}
+                         <button type='button' onClick={() => HandleClick(autherData)  } className={`px-4 bg-yellow-400 hover:bg-yellow-300 ml-2 rounded-md py-1 `}>ok</button> 
+                         </div>
+                    )} */}
                         
             </div>
             

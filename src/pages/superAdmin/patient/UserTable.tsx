@@ -1,10 +1,7 @@
 import Pagination from "../../../components/Ui/Pagination";
 import TableRow from "../../../components/Ui/tableaux/Tableaux";
-import { users } from "../../../components/constant/User.";
-
 
 function UserTable() {
-
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full divide-y divide-gray-200">
@@ -25,9 +22,7 @@ function UserTable() {
           </tr>
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
-          {users.map(user => (
-            <TableRow key={user.id} user={user} />
-          ))}
+            <TableRow  />
         </tbody>
       </table>
 

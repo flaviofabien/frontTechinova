@@ -3,13 +3,19 @@ import HeaderStep from "../../../components/Ui/card/HeaderStep"
 import HeaderBarAdmin from "../../../components/header/Header"
 import Menu from "../../../components/menu/Menu"
 import FormPatient from "./Form/FormPatient"
+import { useContextUser } from "../../../stateGlobal/ContextGlobal"
 
 type Props = {}
 
 export default function AjouterConsultation({}: Props) {
   const [step,setStep] = useState(1);
+  const { user} = useContextUser()
   const [widthCss , setWidth] = useState(0) ;
-  const  [allData,setAllData] = useState();
+  const  [allData,setAllData] = useState(
+    {
+      editeur :   user?.user.nom + ' ' +   user?.user.prenom ,
+    }
+  );
 
   return (
     <div className="w-full flex justify-between">

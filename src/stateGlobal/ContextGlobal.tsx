@@ -1,39 +1,46 @@
-import { createContext, useState, ReactNode , useEffect, useContext } from 'react';
+import { createContext, useState, ReactNode, useContext } from 'react';
+
+interface UserData {
+  tokken: string;
+  user: any;
+}
 
 interface DataContextProps {
-  user?: any ;
-  setUser: (role : any) => void;
-
+  user?: UserData;
+  setUser: (userData: UserData | undefined) => void;
 }
 
 export const DataContext = createContext<DataContextProps>(
   {
-    user: {
-        tokken : "",
-        user :  {        }
-    },
-    setUser : () => {},
-
+    user: undefined,
+    setUser: () => {},
   }
-)
+);
 
+export const DataProvider = ({ children }: { children: ReactNode }) => {
+  const [user, setUserState] = useState<UserData | undefined>(() => {
+    try {
+      const storedUser = localStorage.getItem('user');
+      return storedUser ? JSON.parse(storedUser) : undefined;
+    } catch (error) {
+      console.error("Failed to parse user data from localStorage", error);
+      return undefined;
+    }
+  });
 
-export const DataProvider = ({children }: { children: ReactNode }) => {
-  const [user, setUserState] = useState<any>(() => (localStorage.getItem('user'))  as any || {});
-
-  const setUser = (newRole : any) => {
-    setUserState(newRole);
-    localStorage.setItem('user', `${newRole}` );
+  const setUser = (newUserData: UserData | undefined) => {
+    setUserState(newUserData);
+    if (newUserData) {
+      localStorage.setItem('user', JSON.stringify(newUserData));
+    } else {
+      localStorage.removeItem('user')
+    }
   };
 
-  useEffect(() => {
-    setUser(localStorage.getItem('user') as any );
-  }, []);
-
   return (
-    <DataContext.Provider value={{  user , setUser }}>
-    {children}
-  </DataContext.Provider>
+    <DataContext.Provider value={{ user, setUser }}>
+      {children}
+    </DataContext.Provider>
   );
 };
 

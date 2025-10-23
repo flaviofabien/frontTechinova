@@ -57,52 +57,62 @@ export default function Inscription() {
         <form onSubmit={handleSubmit(onSubmit)} className="max-w-[900px] w-full bg-gray-200 rounded-xl p-8 shadow-2xl ">
         <h1 className="my-4 mt-8 text-2xl font-bold">Inscription</h1>
         {errorServer && <h1 className="p-2 bg-red-600 text-red-500 bg-opacity-10 text-center"> {errorServer} </h1> }
-          <p className="absolute bg-white -translate-y-2">Information</p>
-          <div className="flex lg:justify-between gap-5 flex-wrap  p-4 border-2 border-black">
-            <Input label="Nom" register={register("nom",{
-              required : 'Nom est requise'
-            })} error={errors.username?.message}/>
-            <Input label="Prenom" register={register("prenom",{
-              required : 'Prenom est requise'
-            })} error={errors.prenom?.message}/>
-            <Input label="Telephone" register={register("telephone",{
-              required : 'Telephone est requise'
-            })} error={errors.telephone?.message}/>
+        <div className="lg:flex lg:items-start ">
+          <div>
+            <div className="flex lg:justify-between gap-5 flex-wrap  p-4 border-2 border-black">
+              <Input label="Nom" register={register("nom",{
+                required : 'Nom est requise'
+              })} error={errors.username?.message}/>
+              <Input label="Prenom" register={register("prenom",{
+                required : 'Prenom est requise'
+              })} error={errors.prenom?.message}/>
+              <Input label="Telephone" register={register("telephone",{
+                required : 'Telephone est requise'
+              })} error={errors.telephone?.message}/>
+            </div>
+
           </div>
-          <p className="absolute bg-white translate-y-6">Plus</p>
-          <div className="flex lg:justify-between gap-5 flex-wrap p-4 border-2 mt-8  border-black">
-            <Input label="Addresse" register={register("adress",{
-              required : 'Addresse est requise'
-            })} error={errors.adress?.message}/>
-            <InputSelect data={["Docteur","Accueille","Infirmiere","Professeur","Sage Femme"]} label="Proffession" register={register("proffession",{
-                            required : 'Proffession est requise'
-            })} error={errors.adress?.message}/>
-          </div>
+          <div>
+            <div className="flex lg:justify-between gap-5 flex-wrap p-4 border-2 mt-8 lg:mt-0 border-black">
+              <Input label="Addresse" register={register("adress",{
+                required : 'Addresse est requise'
+              })} error={errors.adress?.message}/>
+              <InputSelect data={["Docteur","Accueille","Infirmiere","Professeur","Sage Femme"]} label="Proffession" register={register("proffession",{
+                              required : 'Proffession est requise'
+              })} error={errors.adress?.message}/>
+            </div>
+
+
             <Input type="file" label="Image" register={register("img",{
               required : "Image est requis"
             })} error={errors.img?.message}/>
-          <p className="absolute bg-white translate-y-6">Securité</p>
-          <div className="flex lg:justify-between gap-5 flex-wrap p-4 border-2 mt-8  border-black">
-            <Input label="Email" register={register("email",{
-              pattern : {
-                value : /[a-zA-Z0-9.]+@[a-zA-Z0-9.]+\.[a-zA-Z0-9.]/,
-                message : "l'email est incorrect"
-              }
-            })} error={errors.email?.message}/>
-            <Input show={true} type={"password"} label="Mot de passe" register={register("password",{
-              pattern :{
-                value : /[a-zA-Z0-9]/,
-                message : "Mot de passe est tres faible"
-              }
-            })} error={errors.password?.message}/>
-            <Input show={true} type={"password"} label="Confirmation de mot de passe" register={register("password_confirm",{
-              pattern : {
-                value : /[a-zA-Z0-9]/,
-                message : "confirmation mot de passe est tres faible"
-              }
-            }
-            )} error={errors.password_confirm?.message}/>
           </div>
+            <div>
+              <div className="flex lg:justify-between gap-5 flex-wrap p-4 border-2 mt-8 lg:mt-0 border-black">
+                <Input label="Email" register={register("email",{
+                  pattern : {
+                    value : /[a-zA-Z0-9.]+@[a-zA-Z0-9.]+\.[a-zA-Z0-9.]/,
+                    message : "l'email est incorrect"
+                  }
+                })} error={errors.email?.message}/>
+                <Input show={true} type={"password"} label="Mot de passe" register={register("password",{
+                  pattern :{
+                    value : /[a-zA-Z0-9]/,
+                    message : "Mot de passe est tres faible"
+                  }
+                })} error={errors.password?.message}/>
+                <Input show={true} type={"password"} label="Confirmation de mot de passe" register={register("password_confirm",{
+                  pattern : {
+                    value : /[a-zA-Z0-9]/,
+                    message : "confirmation mot de passe est tres faible"
+                  }
+                }
+                )} error={errors.password_confirm?.message}/>
+              </div>
+
+            </div>
+
+        </div>
             <InputSubmit />
           <p className="mt-4">J'ai un autre compte <Link className="text-gray-600 underline" to={"/connexion"}>Connecter ici</Link></p>
         </form>
